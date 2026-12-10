@@ -16,6 +16,23 @@ O botão **Acessar painel** apresenta o acesso simulado. Use **Explorar painel s
 
 Os dados são armazenados em `localStorage` no navegador. A reserva mais recente da sessão fica disponível na página da barbearia. Login, cadastro, envio de mensagens e contratação são simulações. A demonstração é local e usa dados fictícios. A disponibilidade é calculada no navegador e não oferece controle transacional entre dispositivos.
 
+## Estado do desenvolvimento
+
+O frontend é uma demonstração independente da API. A busca pública filtra serviço, região e data no conjunto local de dados, atualmente com uma única barbearia fictícia. O catálogo e a reserva mostram cartões detalhados de serviço e profissional. A descrição do serviço e a apresentação do profissional podem ser alteradas no painel e são salvas localmente.
+
+A API existente já possui autenticação por cookie, catálogo, jornada, bloqueios, reserva, remarcação, cancelamento, estados, exportação e assinatura simulada. Ela usa a migration inicial existente e um banco compartilhado com isolamento por barbearia. Ainda não implementa o modelo multiempresa e multiunidade proposto na conversa.
+
+O próximo trabalho de backend é consolidar as decisões abertas e evoluir o banco e a API antes de integrar o frontend. A proposta e as decisões pendentes estão em PRODUCT.md. A aparência e os caminhos dos recursos visuais estão em DESIGN.md.
+
+## Estrutura do frontend
+
+- `frontend/index.html` carrega `src/AppV2.jsx`, que contém as rotas por hash e as telas públicas e administrativas.
+- `frontend/src/demo.js` contém dados iniciais, funções de data e cálculo local de disponibilidade.
+- `frontend/src/v2.css`, `refined.css`, `polish.css` e `selection.css` compõem os estilos atuais.
+- `frontend/public/images` contém a logo fornecida e a imagem editorial gerada.
+
+A interface usa a chave `hora-de-corte-demo-v2` no armazenamento local. A chave permanece com o nome anterior por compatibilidade com dados de demonstração existentes.
+
 ## Executar a API
 
 Necessário um SDK .NET com suporte a `net10.0` e SQL Server ou LocalDB. A configuração padrão aponta para `(localdb)\MSSQLLocalDB`. Para outra instância, defina `ConnectionStrings__Cadeira` no ambiente. Mantenha credenciais fora do código.

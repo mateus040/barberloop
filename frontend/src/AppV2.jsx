@@ -10,6 +10,8 @@ import {
   Clock,
   MapPin,
   Menu,
+  Moon,
+  Sun,
   Plus,
   Scissors,
   Search,
@@ -35,7 +37,9 @@ import "./v2.css";
 import "./refined.css";
 import "./polish.css";
 import "./selection.css";
+import "./experience.css";
 
+const ThemeContext = React.createContext(null);
 const KEY = "hora-de-corte-demo-v2";
 const today = () => dayKey(new Date());
 const uid = () => crypto.randomUUID();
@@ -204,6 +208,8 @@ function Modal({ title, close, children }) {
   );
 }
 function App() {
+  const [theme, setTheme] = useState(() => localStorage.getItem("barberloop-theme") || "light");
+  useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem("barberloop-theme", theme); }, [theme]);
   const [data, save] = useStore();
   const [route, setRoute] = useState(location.hash || "#/");
   const [notice, setNotice] = useState("");
@@ -293,10 +299,12 @@ function App() {
   else if (route.startsWith("#/barbearia"))
     page = <Shop {...{ data, book, setBooking, announce }} />;
   else if (route.startsWith("#/encontrar")) page = <Discover data={data} />;
+  else if (route.startsWith("#/para-barbearias")) page = <OwnerLanding />;
+  else if (route.startsWith("#/cadastro")) page = <Access register />;
   else if (route.startsWith("#/entrar")) page = <Access />;
   else page = <Landing data={data} />;
   return (
-    <>
+    <ThemeContext.Provider value={{ theme, setTheme }}>
       {page}
       {notice && (
         <div className="toast" role="status">
@@ -304,87 +312,48 @@ function App() {
           {notice}
         </div>
       )}
-    </>
+    </ThemeContext.Provider>
   );
+}
+function ThemeToggle() {
+  const { theme, setTheme } = React.useContext(ThemeContext);
+  const dark = theme === "dark";
+  return <button className="theme-toggle" type="button" onClick={() => setTheme(dark ? "light" : "dark")} aria-label={dark ? "Ativar modo claro" : "Ativar modo escuro"} title={dark ? "Ativar modo claro" : "Ativar modo escuro"}>{dark ? <Sun size={18}/> : <Moon size={18}/>}</button>;
 }
 function PublicHeader() {
-  return (
-    <header className="public-nav">
-      <Logo />
-      <nav>
-        <a href="#/encontrar">Encontrar barbearia</a>
-        <a className="button outline" href="#/entrar">
-          Acessar painel <ArrowRight size={17} />
-        </a>
-      </nav>
-    </header>
-  );
+  const [open, setOpen] = useState(false);
+  return <header className="public-nav"><Logo/><div className="nav-actions"><nav id="public-links" className={open ? "nav-open" : ""} aria-label="Navegação principal">
+    <a href="#/encontrar">Encontrar barbearia</a><a href="#/para-barbearias">Para barbearias</a><a className="nav-login" href="#/entrar">Entrar</a><a className="button nav-cta" href="#/cadastro">Começar agora <ArrowRight size={16}/></a>
+  </nav><ThemeToggle/><button className="nav-menu-toggle" type="button" onClick={() => setOpen(!open)} aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="public-links">{open ? <X size={21}/> : <Menu size={21}/>}</button></div></header>;
 }
-function Access() {
-  const [register, setRegister] = useState(false);
-  return (
-    <div className="public">
-      <PublicHeader />
-      <main className="content narrow access">
-        <a className="back" href="#/">
-          <ArrowLeft size={16} /> Início
-        </a>
-        <div className="panel">
-          <h1>
-            {register ? "Cadastre sua barbearia." : "Bem-vindo de volta."}
-          </h1>
-          <p className="lead">
-            {register
-              ? "Comece a organizar os horários da sua equipe."
-              : "Acesse a agenda e a gestão da sua barbearia."}
-          </p>
-          <p className="info">Acesso de demonstração com dados fictícios.</p>
-          <form
-            className="form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              location.hash = "#/painel";
-            }}
-          >
-            {register && (
-              <label>
-                Nome da barbearia
-                <input required maxLength="100" />
-              </label>
-            )}
-            <label>
-              E-mail
-              <input type="email" required autoComplete="email" />
-            </label>
-            <label>
-              Senha
-              <input
-                type="password"
-                required
-                minLength="8"
-                autoComplete={register ? "new-password" : "current-password"}
-              />
-            </label>
-            <Button variant="primary" type="submit">
-              {register ? "Criar conta simulada" : "Entrar na demonstração"}
-            </Button>
-          </form>
-          <button
-            className="button link"
-            onClick={() => setRegister(!register)}
-          >
-            {register
-              ? "Já tem uma conta? Entrar"
-              : "Ainda não tem conta? Criar cadastro"}
-          </button>
-          <a className="button outline" href="#/painel">
-            Explorar painel sem cadastro
-          </a>
-        </div>
-      </main>
-      <Footer />
-    </div>
-  );
+function Access({ register = false }) {
+  return <div className="public"><PublicHeader/><main className="content access-layout">
+    <div className="access-intro"><a className="back" href="#/para-barbearias"><ArrowLeft size={16}/> Para barbearias</a><p className="eyebrow">BARBERLOOP PARA BARBEARIAS</p><h1>Mais tempo para<br/><em>o seu negócio.</em></h1><p>Uma experiência pensada para organizar sua agenda e aproximar você dos seus clientes.</p><div className="access-points"><span><Check size={17}/> Agenda em um só lugar</span><span><Check size={17}/> Equipe e serviços organizados</span><span><Check size={17}/> Reservas online para seus clientes</span></div></div>
+    <div className="access-card"><p className="eyebrow">{register ? "COMECE POR AQUI" : "ÁREA DA BARBEARIA"}</p><h2>{register ? "Cadastre sua barbearia" : "Bem-vindo de volta"}</h2><p>{register ? "Preencha seus dados para conhecer a experiência." : "Acesse a demonstração do painel da sua barbearia."}</p><p className="info">Demonstração: nenhum cadastro ou autenticação real é realizado.</p>
+      <form className="form" onSubmit={e => {e.preventDefault(); location.hash = "#/painel";}}>
+        {register && <><label>Seu nome<input required maxLength="100" autoComplete="name"/></label><label>Nome da barbearia<input required maxLength="100" autoComplete="organization"/></label></>}
+        <label>E-mail<input type="email" required autoComplete="email"/></label><label>Senha<input type="password" required minLength="8" autoComplete={register ? "new-password" : "current-password"}/></label>
+        <Button variant="primary" type="submit">{register ? "Criar conta de demonstração" : "Entrar na demonstração"} <ArrowRight size={16}/></Button>
+      </form><p className="access-switch">{register ? "Já tem uma conta? " : "Ainda não tem conta? "}<a href={register ? "#/entrar" : "#/cadastro"}>{register ? "Entrar" : "Cadastre sua barbearia"}</a></p><a className="access-demo-link" href="#/painel">Explorar painel sem cadastro <ArrowRight size={15}/></a>
+    </div></main><Footer/></div>;
+}
+function OwnerLanding() {
+  return <div className="public owner-page"><PublicHeader/><main>
+    <section className="owner-hero"><div className="owner-hero-copy"><p className="eyebrow light">FEITO PARA QUEM CUIDA DE CADA DETALHE</p><h1>Seu talento merece<br/><em>uma agenda à altura.</em></h1><p>Organize os atendimentos da sua barbearia, apresente sua equipe e deixe seus clientes escolherem o melhor horário.</p><div className="row wrap"><a className="button primary" href="#/cadastro">Começar demonstração <ArrowRight size={17}/></a><button className="button hero-secondary" onClick={() => document.getElementById("planos")?.scrollIntoView({behavior:"smooth"})}>Conhecer os planos</button></div><small>Explore a plataforma com dados fictícios.</small></div></section>
+    <section className="owner-section"><div className="owner-heading"><p className="eyebrow">MAIS CLAREZA NO SEU DIA</p><h2>O cuidado começa<br/>antes da cadeira.</h2><p>Da primeira reserva à organização da equipe, tudo no lugar para você focar no atendimento.</p></div><div className="owner-features"><article><CalendarDays/><h3>Agenda organizada</h3><p>Visualize os atendimentos e acompanhe a disponibilidade da equipe.</p></article><article><Scissors/><h3>Seu espaço online</h3><p>Apresente serviços, profissionais e horários aos clientes.</p></article><article><Users/><h3>Equipe por perto</h3><p>Organize profissionais, jornadas e informações em um só painel.</p></article></div></section>
+    <section className="owner-preview"><div><p className="eyebrow light">UMA ROTINA MAIS SIMPLES</p><h2>Menos tempo organizando.<br/><em>Mais tempo fazendo.</em></h2><p>Conheça a demonstração do painel e veja como a sua barbearia pode acompanhar o dia a dia.</p><a href="#/painel" className="button primary">Explorar o painel <ArrowRight size={16}/></a></div></section>
+    <section className="owner-section plans-section" id="planos"><div className="owner-heading"><p className="eyebrow">PLANOS PARA CADA MOMENTO</p><h2>Escolha o ritmo<br/>do seu negócio.</h2><p>Valores e recursos ilustrativos para conhecer a proposta. Nenhuma cobrança será realizada.</p></div><div className="owner-plans"><article><p className="eyebrow">PARA COMEÇAR</p><h3>Solo</h3><p>Para quem atende por conta própria.</p><div className="owner-price">R$ 39 <small>/ mês</small></div><ul><li><Check/> 1 profissional</li><li><Check/> Agenda e serviços</li><li><Check/> Página pública de reservas</li></ul><a className="button outline" href="#/cadastro">Conhecer demonstração <ArrowRight size={15}/></a></article><article className="featured-plan"><p className="eyebrow">PARA CRESCER</p><h3>Equipe</h3><p>Para organizar toda a barbearia.</p><div className="owner-price">R$ 89 <small>/ mês</small></div><ul><li><Check/> Até 5 profissionais</li><li><Check/> Agenda de toda a equipe</li><li><Check/> Gestão de clientes e serviços</li></ul><a className="button primary" href="#/cadastro">Conhecer demonstração <ArrowRight size={15}/></a></article></div></section>
+    <section className="owner-final"><div><h2>Seu próximo passo começa aqui.</h2><p>Conheça o Barberloop e descubra uma nova forma de organizar sua barbearia.</p></div><a className="button primary" href="#/cadastro">Criar conta de demonstração <ArrowRight size={16}/></a></section>
+  </main><Footer/></div>;
+}
+function ShopImage({ shop }) {
+  const [failed, setFailed] = useState(false);
+  const src = shop.image === undefined ? "/images/barbearia-demo.png" : shop.image;
+  return <div className="shop-result-image">{src && !failed ? <img src={src} alt={"Interior de " + shop.name} onError={() => setFailed(true)}/> : <span className="shop-image-fallback" role="img" aria-label="Imagem padrão de barbearia"><Scissors size={32}/><small>BARBEARIA</small></span>}</div>;
+}
+function BarberPortrait({ person, className }) {
+  const index = { leo: 0, rafa: 1, dani: 2 }[person.id];
+  return <span className={className + (index === undefined ? "" : " has-photo")} style={index === undefined ? undefined : { backgroundPosition: `${index * 50}% center` }} role="img" aria-label={"Foto ilustrativa de " + person.name}>{index === undefined ? identity(person.name) : null}</span>;
 }
 function Landing({ data }) {
   return (
@@ -397,7 +366,7 @@ function Landing({ data }) {
             <p>Encontre uma barbearia, escolha seu horário e siga com o seu dia.</p>
             <div className="row wrap">
               <a className="button primary" href="#/encontrar">Encontrar barbearia <ArrowRight size={18}/></a>
-              <a className="button hero-secondary" href="#/entrar">Conhecer o painel</a>
+              <a className="button hero-secondary" href="#/para-barbearias">Para sua barbearia</a>
             </div>
           </div>
         </section>
@@ -439,7 +408,7 @@ function Footer() {
     <footer className="footer">
       <Logo />
       <span>Demonstração com dados fictícios</span>
-      <a href="#/entrar">Área da barbearia</a>
+      <a href="#/para-barbearias">Para barbearias</a><a href="#/entrar">Entrar</a>
     </footer>
   );
 }
@@ -467,7 +436,7 @@ function Discover({ data }) {
     <label className="search discovery-name"><Search size={20}/><input aria-label="Buscar barbearia ou bairro" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Buscar por nome ou bairro"/></label>
     <div className="results-head"><b>Barbearias disponíveis</b><span>{match ? "1 resultado" : "Nenhum resultado"}</span></div>
     {match ? <a href={shopUrl} className="shop-result">
-      <div className="shop-monogram">7<span>&</span>½</div>
+      <ShopImage shop={data.shop}/>
       <div><span className="result-type">BARBEARIA</span><h2>{data.shop.name}</h2>
         <p><MapPin size={16}/> {data.shop.address}</p><p><Clock size={16}/> {data.shop.open} às {data.shop.close}</p>
         {selectedService && <p><Scissors size={16}/> {selectedService.name} · {selectedService.minutes} min · {cash(selectedService.price)}</p>}
@@ -525,9 +494,7 @@ function Shop({ data, book, setBooking, announce }) {
               <Clock size={17} /> {data.shop.open} às {data.shop.close}
             </p>
           </div>
-          <div className="cover-sign">
-            7<span>&</span>½
-          </div>
+
         </div>
         <div className="shop-layout">
           <section className="shop-main">
@@ -555,7 +522,7 @@ function Shop({ data, book, setBooking, announce }) {
                 <div className="team-catalog">
                   {data.barbers.map((person) => (
                     <article className="team-tile" key={person.id}>
-                      <span className="team-portrait" aria-hidden="true">{identity(person.name)}</span>
+                      <BarberPortrait person={person} className="team-portrait"/>
                       <div className="team-details"><h3>{person.name}</h3><p>{person.bio || "Profissional da equipe"}</p><small><Clock size={14}/> Jornada: {person.hours.join(" às ")}</small></div>
                       <Button disabled={!data.shop.published || data.shop.paused} onClick={() => { setExisting(null); setPreferredBarber(person.id); setView("book"); }}>Escolher profissional <ArrowRight size={15}/></Button>
                     </article>
@@ -697,14 +664,14 @@ function Shop({ data, book, setBooking, announce }) {
             )}
           </section>
           <aside className="shop-aside">
-            <h3>Seu tempo merece cuidado.</h3>
+            <h3>{view === "shop" ? "Seu tempo merece cuidado." : view === "receipt" ? "Sua reserva, em um só lugar." : "Estamos quase lá."}</h3>
             <p>
               Escolha o serviço e veja os horários disponíveis na agenda da
               equipe.
             </p>
             {!data.shop.published || data.shop.paused ? (
               <p>Reservas online pausadas.</p>
-            ) : (
+            ) : view === "shop" ? (
               <Button
                 variant="primary full"
                 onClick={() => {
@@ -714,8 +681,8 @@ function Shop({ data, book, setBooking, announce }) {
               >
                 Reservar horário <ArrowRight size={17} />
               </Button>
-            )}
-            {appointment && (
+            ) : null}
+            {appointment && view !== "receipt" && (
               <Button variant="outline full" onClick={() => setView("receipt")}>
                 Ver minha reserva
               </Button>
@@ -783,9 +750,12 @@ function BookingForm({
   const [step, setStep] = useState("choose");
   const [error, setError] = useState("");
   const [assigned, setAssigned] = useState("");
+  const [period, setPeriod] = useState("");
   const slots = options(data, date, service, barber, existing?.id, online);
   const unique = [...new Set(slots.map((s) => s.time))];
   const chosen = data.services.find((s) => s.id === service);
+  const periodGroups = [["Manhã", unique.filter(t => mins(t) < 720)], ["Tarde", unique.filter(t => mins(t) >= 720 && mins(t) < 1080)], ["Noite", unique.filter(t => mins(t) >= 1080)]].filter(([, list]) => list.length);
+  const activePeriod = periodGroups.find(([label]) => label === period) || periodGroups[0];
   const change = (setter) => (e) => {
     setter(e.target.value);
     setTime("");
@@ -856,7 +826,7 @@ function BookingForm({
             const count = options(data, date, service, person.id, existing?.id, online).length;
             return <label className={"professional-choice" + (barber === person.id ? " is-selected" : "")} key={person.id}>
               <input type="radio" name="professional" value={person.id} checked={barber === person.id} onChange={change(setBarber)}/>
-              <span className="professional-avatar" aria-hidden="true">{identity(person.name)}</span>
+              <BarberPortrait person={person} className="professional-avatar"/>
               <span className="professional-copy"><strong>{person.name}</strong>{person.bio && <small>{person.bio}</small>}<small>Jornada: {person.hours.join(" às ")} · {count ? count + (count === 1 ? " horário disponível" : " horários disponíveis") : "Sem horários nesta data"}</small></span>
               <span className="radio-indicator" aria-hidden="true"/>
             </label>;
@@ -866,34 +836,7 @@ function BookingForm({
       <fieldset>
         <legend>Horários disponíveis</legend>
         {unique.length ? (
-          <div className="periods">
-            {[
-              ["Manhã", unique.filter((t) => mins(t) < 720)],
-              ["Tarde", unique.filter((t) => mins(t) >= 720 && mins(t) < 1080)],
-              ["Noite", unique.filter((t) => mins(t) >= 1080)],
-            ]
-              .filter(([, v]) => v.length)
-              .map(([label, list]) => (
-                <div key={label}>
-                  <small>{label}</small>
-                  <div className="slots">
-                    {list.map((t) => (
-                      <button
-                        type="button"
-                        key={t}
-                        aria-pressed={time === t}
-                        onClick={() => {
-                          setTime(t);
-                          setError("");
-                        }}
-                      >
-                        {t}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ))}
-          </div>
+          <div className="periods"><p className="choice-intro">Escolha um período e depois selecione o melhor horário.</p><div className="period-tabs" aria-label="Período do dia">{periodGroups.map(([label, list]) => <button type="button" key={label} aria-pressed={activePeriod[0] === label} onClick={() => setPeriod(label)}>{label}<span>{list.length} opções</span></button>)}</div><div className="slots" aria-label={"Horários da " + activePeriod[0].toLowerCase()}>{activePeriod[1].map(t => <button type="button" key={t} aria-pressed={time === t} onClick={() => { setTime(t); setError(""); }}>{t}</button>)}</div>{time && <p className="selected-time"><Check size={16}/> Horário selecionado: <strong>{time}</strong></p>}</div>
         ) : (
           <div className="empty compact">
             Nenhum horário disponível. Escolha outra data ou profissional.
@@ -910,7 +853,8 @@ function BookingForm({
       </Button>
     </form>
   ) : (
-    <form className="form" onSubmit={finish}>
+    <form className="form booking-review" onSubmit={finish}>
+      <div className="review-heading"><span className="review-icon"><CalendarDays size={22}/></span><div><h3>Confira os detalhes</h3><p>Revise sua escolha antes de confirmar.</p></div></div>
       <div className="review">
         <div>
           <small>SERVIÇO</small>
@@ -1075,6 +1019,7 @@ function Dashboard({
             {profile.name} <ChevronRight size={14} />{" "}
             <b>{tabs.find((t) => t[0] === tab)[1]}</b>
           </span>
+          <ThemeToggle/>
           <a className="button outline" href="#/barbearia/sete-e-meio">
             Página pública <ExternalLink size={15} />
           </a>
