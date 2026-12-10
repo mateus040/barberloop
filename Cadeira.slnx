@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/App/Cadeira.App.csproj" />
+    <Project Path="backend/Business/Cadeira.Business.csproj" />
+    <Project Path="backend/Data/Cadeira.Data.csproj" />
+    <Project Path="backend/Domain/Cadeira.Domain.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,55 @@
+/* Barberloop identity and search */
+:root{font-family:"DM Sans",sans-serif;font-weight:400;--ink:#26221e;--dark:#111113;--muted:#68635c}
+body,button,input,select{font-family:"DM Sans",sans-serif}
+h1,h2,h3{font-family:"DM Sans",sans-serif;font-weight:500;letter-spacing:-.025em;line-height:1.14}
+h1{font-size:clamp(40px,4.5vw,64px)} h2{font-size:clamp(27px,2.7vw,38px)}h3{font-weight:500}
+.logo{display:inline-flex;align-items:center;width:178px;height:46px;flex:none;overflow:hidden}
+.logo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.public-nav{background:#090a0c}.side{background:#090a0c}.footer{background:#090a0c}
+.button{font-weight:500}.public-nav nav{font-weight:500}.text-link{font-weight:500}
+.hero-copy h1{font:400 clamp(48px,5.1vw,72px)/1.08 "DM Sans",sans-serif;text-transform:none;letter-spacing:-.035em}
+.hero-copy h1 em{font-weight:500}.hero-copy>p:not(.kicker){font-weight:400}
+.landing-hero{min-height:560px}
+.search-panel-container{position:relative;z-index:2;max-width:1206px;margin:-55px auto 0;padding:0 24px}
+.search-panel{border-radius:12px;background:#fff;padding:23px 26px 18px;box-shadow:0 12px 35px #17130c1c;color:var(--ink)}
+.search-panel-heading h2{font:500 20px/1.25 "DM Sans",sans-serif;letter-spacing:-.02em}
+.search-panel-heading p{font-size:13px;color:var(--muted);margin-top:5px}
+.search-fields{display:grid;grid-template-columns:1.1fr 1.3fr 1fr auto;gap:14px;align-items:end;margin-top:20px}
+.search-fields label{display:grid;gap:7px;font-size:12px;font-weight:500;color:#4a4741;min-width:0}
+.search-fields select,.search-fields input{width:100%;min-height:46px;border-radius:8px;font-size:14px}
+.search-fields .button{min-height:46px;white-space:nowrap}
+.search-input-wrap{position:relative}.search-input-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#9a7a50;pointer-events:none}
+.search-input-wrap input{padding-left:37px}
+.search-footnote{font-size:11px;color:#777068;margin-top:12px}
+.benefit-strip{margin-top:-1px;padding-top:27px;padding-bottom:22px}
+.benefit-strip strong{font-weight:500}.benefit-strip small{font-weight:400}
+.section-intro h2,.management-copy h2,.landing-cta h2,.team-title,.shop-aside h3,.panel h2,.dialog-header h2{font-family:"DM Sans",sans-serif;font-weight:500}
+.section-intro h2{font-size:38px}.management-copy h2{font-size:40px}.landing-cta h2{font-size:35px}
+.service-copy h3,.service-copy strong{font-weight:500}.landing-service{border-radius:12px}
+.content h1{font-family:"DM Sans",sans-serif;font-weight:400;font-size:clamp(40px,4.5vw,60px);line-height:1.12}
+.shop-cover h1{font-size:clamp(44px,5vw,66px);font-weight:400}
+.shop-result h2,.section-heading h2{font-family:"DM Sans",sans-serif;font-size:30px;font-weight:500}
+.result-type{font-size:11px;letter-spacing:.09em;color:#94662c;font-weight:500}
+.search-panel-compact{padding:22px;margin:28px 0 0;box-shadow:none;border:1px solid #e6e0d7}
+.search-panel-compact .search-fields{grid-template-columns:1fr 1.1fr 1fr}
+.search-panel-compact .search-fields .button{grid-column:1/-1;justify-self:start}
+.discovery .search.discovery-name{margin:24px 0 0;max-width:100%}
+.discovery .results-head{margin-top:26px}
+.discovery .empty p{margin-bottom:18px}
+.side nav button,.app-top b,.table-row b,.person b,.agenda-list h3,.form label,.stats span{font-weight:500}
+.page-heading h1{font-family:"DM Sans",sans-serif;font-size:clamp(36px,3.2vw,48px);font-weight:400;margin:7px 0 10px}
+.stats strong,.plan-price,.plan-current h2{font-family:"DM Sans",sans-serif;font-weight:500;font-variant-numeric:tabular-nums}
+.stats strong{font-size:25px}.plan-price{font-size:34px}
+.shop-aside h3{font-size:24px}.cover-sign,.shop-monogram{font-family:"DM Sans",sans-serif;font-weight:500}
+.side-shop small,.side-bottom{font-weight:400}.appointment b,.free span{font-weight:500}
+.access h1{font-size:clamp(38px,4vw,54px)}
+@media(max-width:900px){.search-fields{grid-template-columns:1fr 1fr}.search-fields .button{width:100%}.search-panel-compact .search-fields{grid-template-columns:1fr 1fr}.search-panel-compact .search-fields .button{grid-column:auto;justify-self:stretch}}
+@media(max-width:700px){
+ .logo{width:148px;height:40px}.public-nav .logo{width:148px}
+ .landing-hero{min-height:480px}.hero-copy{padding:88px 0 86px}.hero-copy h1{font-size:clamp(45px,10vw,60px);line-height:1.08}
+ .search-panel-container{margin:-42px auto 0;padding:0 16px}.search-panel{padding:20px}.search-fields{grid-template-columns:1fr;gap:13px;margin-top:16px}.search-panel-compact .search-fields{grid-template-columns:1fr}.search-panel-compact .search-fields .button{grid-column:auto;width:100%}
+ .benefit-strip{padding-top:28px}.section-intro h2{font-size:30px}.management-copy h2{font-size:32px}.landing-cta h2{font-size:30px}
+ .content h1{font-size:38px}.shop-cover h1{font-size:44px}.page-heading h1{font-size:37px}.stats strong{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
