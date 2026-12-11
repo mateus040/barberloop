@@ -1,0 +1,34 @@
+/* Reading scale: comfortable copy with compact, legible operational metadata. */
+body{font-size:16px;line-height:1.55}
+.search-panel-heading p,.search-footnote,.demo-caption,.field-hint{font-size:14px;line-height:1.5}
+.search-fields label,.form label,.booking-date-row label{font-size:14px;line-height:1.4}
+.search-fields input,.form input,.form textarea,.search input,.field-select-trigger{font-size:16px}
+.benefit-strip strong{font-size:14px}.benefit-strip small{font-size:13px;line-height:1.45}
+.service-copy p,.service-copy span,.team-details p,.team-details small,.choice-description,.choice-facts,.professional-copy small,.field-hint{font-size:13px;line-height:1.5}
+.professional-copy strong{font-size:14px}.catalog-intro,.team-heading p,.choice-intro,.muted,.shop-aside p,.owner-features p,.owner-plans p{font-size:15px;line-height:1.55}
+.receipt small,.review small,.detail-grid small{font-size:12px;letter-spacing:.06em}.receipt strong,.review strong,.detail-grid strong{font-size:15px}
+.footer,.side-bottom,.stats span,.aside-note{font-size:13px;line-height:1.45}
+.table-head,.timeline-head>span{font-size:11px}.time-axis span{font-size:12px}
+.search-fields{align-items:end}.search-fields .button{min-height:48px}
+/* A shared selector with a native form value and a styled listbox. */
+.field-select{display:block;position:relative;min-width:0;width:100%;font-size:16px;font-weight:400;line-height:1.4;z-index:1}
+.field-select.is-open{z-index:20}
+.field-select-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-width:0;min-height:48px;padding:10px 13px 10px 15px;border:1px solid #cfc7bc;border-radius:10px;background:#fff;color:#26221e;text-align:left;font:400 16px/1.35 "DM Sans",sans-serif;transition:border-color .2s ease,background-color .2s ease}
+.field-select-trigger:hover{border-color:#a98659}.field-select-trigger:focus-visible{outline:3px solid #b47d36;outline-offset:2px}.field-select.is-open .field-select-trigger{border-color:#a77738}
+.field-select-value{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.field-select-chevron{flex:none;color:#8d704c;transition:transform .2s ease}.field-select.is-open .field-select-chevron{transform:rotate(180deg)}
+.field-select-native{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;opacity:0!important;pointer-events:none!important;inset:0 auto auto 0!important;padding:0!important;border:0!important}
+.field-select-menu{display:grid;gap:2px;position:absolute;left:0;right:0;top:calc(100% + 7px);z-index:30;max-height:246px;overflow-y:auto;overscroll-behavior:contain;padding:6px;background:#fffdfa;color:#26221e;border:1px solid #e1d7c9;border-radius:12px;box-shadow:0 14px 28px #24190e24;font-size:15px;font-weight:400;scrollbar-color:#bcaa90 transparent;scrollbar-width:thin}
+.field-select.opens-up .field-select-menu{top:auto;bottom:calc(100% + 7px)}
+.field-select-option{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;padding:9px 11px;border-radius:7px;cursor:pointer;line-height:1.35;text-align:left}
+.field-select-option.is-active{background:#f5eee3}.field-select-option.is-selected{color:#805722;font-weight:500}.field-select-option svg{flex:none;color:#a87736}.field-select-option[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+.agenda-toolbar .field-select{width:auto;min-width:170px}.agenda-toolbar .field-select-trigger{font-size:14px;min-height:44px}
+[data-theme=dark] .field-select-trigger{background:#2c2a27;border-color:#5a5247;color:#f3ede4}[data-theme=dark] .field-select-trigger:hover,[data-theme=dark] .field-select.is-open .field-select-trigger{border-color:#cc9e60}[data-theme=dark] .field-select-chevron{color:#d4ab77}
+[data-theme=dark] .field-select-menu{background:#302c27;border-color:#625446;color:#f5ece0;box-shadow:0 14px 30px #0007}[data-theme=dark] .field-select-option.is-active{background:#4a3e30}[data-theme=dark] .field-select-option.is-selected,[data-theme=dark] .field-select-option svg{color:#e8be81}
+@media(max-width:700px){
+ .benefit-strip strong{font-size:13px}.benefit-strip small{font-size:12px;line-height:1.45}
+ .agenda-toolbar .field-select{min-width:0;width:100%;max-width:210px}.agenda-toolbar .row{min-width:0}
+ .field-select-menu{max-height:min(246px,45vh)}
+ .public-nav nav{display:flex;flex-direction:column;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .22s ease,transform .22s ease,visibility 0s linear .22s}
+ .public-nav nav.nav-open{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0);transition:opacity .22s ease,transform .22s ease,visibility 0s}
+}
+@media(prefers-reduced-motion:reduce){.field-select-trigger,.field-select-chevron,.public-nav nav{transition:none!important}}

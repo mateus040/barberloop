@@ -1,0 +1,36 @@
+/* Interações Corteno: resposta discreta e consistente em toda a aplicação. */
+:root{--control-ease:cubic-bezier(.2,.7,.2,1);--control-duration:200ms;--control-radius:10px}
+.button,.icon-button,.theme-toggle,.nav-menu-toggle,.slots button,.period-tabs button,.segmented button,.week button,.side nav button{
+  transition:background-color var(--control-duration) var(--control-ease),border-color var(--control-duration) var(--control-ease),color var(--control-duration) var(--control-ease),box-shadow var(--control-duration) var(--control-ease),transform var(--control-duration) var(--control-ease)
+}
+.button,.icon-button,.slots button,.period-tabs button,.segmented button{border-radius:var(--control-radius)}
+.button svg{flex:none;transition:transform var(--control-duration) var(--control-ease)}
+:is(.button,.icon-button,.theme-toggle,.nav-menu-toggle,.slots button,.period-tabs button,.segmented button,.week button,.side nav button):focus-visible{outline:3px solid #c48d42;outline-offset:3px}
+@media(hover:hover) and (pointer:fine){
+  .button:not(:disabled):not(.primary):not(.dark-button):not(.hero-secondary):not(.nav-cta):not(.danger):not(.link):hover{background:#f4eee5;border-color:#bda783;color:#24201b}
+  .button.primary:not(:disabled):hover,.public-nav nav .nav-cta:hover,.service-tile .button:not(:disabled):hover{background:#e4ba77;border-color:#e4ba77;color:#19140e;box-shadow:0 5px 14px #8f662521;transform:translateY(-1px)}
+  .button.dark-button:hover{background:#34302b;border-color:#34302b;color:#fff;transform:translateY(-1px)}
+  .button.hero-secondary:hover{background:#ffffff12;border-color:#ead7bc;color:#fff}
+  .button.danger:not(:disabled):hover{background:#fbede9;border-color:#c5796d;color:#8f3026}
+  .button.link:not(:disabled):hover{background:transparent;color:#9c692e}
+  .button:not(:disabled):hover .lucide-arrow-right{transform:translateX(3px)}
+  .icon-button:not(:disabled):hover{background:#f2ede5;border-color:#bca98e;color:#322920}
+  .theme-toggle:hover,.nav-menu-toggle:hover{background:#342e27;border-color:#b99a70;color:#fff2df}
+  .app-top .theme-toggle:hover{background:#eee8de;border-color:#b99a70;color:#4e361b}
+  .slots button:not(:disabled):not([aria-pressed=true]):hover,.period-tabs button:not(:disabled):not([aria-pressed=true]):hover{background:#f5eee3;border-color:#b88a4c;color:#3b2a17}
+  .segmented button:not([aria-pressed=true]):hover,.week button:not([aria-pressed=true]):hover{background:#eee6da;color:#3b2a17}
+  .side nav button:not(.active):hover{background:#302b25;color:#fff}
+  [data-theme=dark] .button:not(:disabled):not(.primary):not(.dark-button):not(.hero-secondary):not(.nav-cta):not(.danger):not(.link):hover{background:#3a342d;border-color:#aa8960;color:#fff4e3}
+  [data-theme=dark] .button.dark-button:hover,[data-theme=dark] .service-tile .button:not(:disabled):hover{background:#e4ba77;border-color:#e4ba77;color:#19140e}
+  [data-theme=dark] .button.danger:not(:disabled):hover{background:#51322e;border-color:#d48e80;color:#ffe6df}
+  [data-theme=dark] .button.hero-secondary:hover{background:#ffffff12;border-color:#ead7bc;color:#fff}
+  [data-theme=dark] .icon-button:not(:disabled):hover,[data-theme=dark] .app-top .theme-toggle:hover{background:#433a30;border-color:#aa8960;color:#fff3df}
+  [data-theme=dark] .slots button:not(:disabled):not([aria-pressed=true]):hover,[data-theme=dark] .period-tabs button:not(:disabled):not([aria-pressed=true]):hover{background:#42372b;border-color:#c99d65;color:#fff2df}
+  [data-theme=dark] .segmented button:not([aria-pressed=true]):hover,[data-theme=dark] .week button:not([aria-pressed=true]):hover{background:#443a2e;color:#fff2df}
+}
+:is(.button,.icon-button,.theme-toggle,.nav-menu-toggle,.slots button,.period-tabs button,.segmented button,.week button,.side nav button):not(:disabled):active{transform:translateY(1px);box-shadow:none}
+.button:disabled,.icon-button:disabled,.slots button:disabled{cursor:not-allowed;transform:none;box-shadow:none}
+@media(prefers-reduced-motion:reduce){
+  .button,.button svg,.icon-button,.theme-toggle,.nav-menu-toggle,.slots button,.period-tabs button,.segmented button,.week button,.side nav button{transition:none}
+  :is(.button,.icon-button,.theme-toggle,.nav-menu-toggle,.slots button,.period-tabs button,.segmented button,.week button,.side nav button):not(:disabled):active,.button.primary:not(:disabled):hover,.button.dark-button:hover,.public-nav nav .nav-cta:hover,.service-tile .button:not(:disabled):hover,.button:not(:disabled):hover .lucide-arrow-right{transform:none}
+}

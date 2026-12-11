@@ -12,7 +12,7 @@ Clientes procuram barbearias e reservam serviços pelo celular. Proprietários, 
 
 ## Product Purpose
 
-Barberloop é o nome atual de uma plataforma de agendamento e gestão para barbearias. O cliente escolhe serviço, profissional e horário, e a equipe acompanha o atendimento.
+Corteno é o nome adotado no protótipo de uma plataforma de agendamento e gestão para barbearias. O cliente escolhe serviço, profissional e horário, e a equipe acompanha o atendimento.
 
 ## Operating Context
 
@@ -24,7 +24,7 @@ O frontend é React com dados de demonstração no navegador. A API em C#/.NET e
 
 ## Brand Commitments
 
-A identidade atual usa a logo Barberloop fornecida pelo usuário. A referência escolhida pelo usuário orienta a repaginação com preto, dourado, imagens de barbearia e linguagem visual profissional. Preservar componentes e fluxos do sistema existente. Sete & Meio é a barbearia fictícia da demonstração.
+A identidade atual usa a logo Corteno escolhida pelo usuário, combinando o símbolo de cadeira e calendário com o nome em DM Sans. A referência escolhida pelo usuário orienta a repaginação com preto, dourado, imagens de barbearia e linguagem visual profissional. Preservar componentes e fluxos do sistema existente. Sete & Meio é a barbearia fictícia da demonstração.
 
 ## Product Principles
 
@@ -87,3 +87,22 @@ Para comunicações futuras, separar confirmação inicial de lembrete; associar
 A experiência pública ganhou navegação responsiva, tema claro/escuro persistido no navegador, busca com fotografia ilustrativa e imagem padrão para ausência ou falha de foto. A seleção de horários é dividida por períodos, e a revisão e a confirmação de reserva foram reorganizadas. As fotos da barbearia e dos profissionais são fictícias e geradas para a demonstração.
 
 A rota `#/para-barbearias` apresenta a proposta do SaaS e os planos ilustrativos Solo e Equipe. `#/entrar` e `#/cadastro` são telas demonstrativas: não autenticam, não criam conta, não cobram e direcionam ao painel de demonstração. Os dados de agendamento continuam locais; API e banco permanecem para uma etapa posterior.
+
+## Estratégia de produto aprovada — 10/12/2026
+
+Após identificar um concorrente homônimo com proposta semelhante, o usuário aprovou a estratégia de diferenciação centrada em **agenda confiável, financeiro compreensível e operação simples e rápida**. O usuário escolheu Corteno e autorizou sua aplicação ao protótipo. A validação de marca e domínio permanece pendente antes do uso comercial.
+
+Prioridades aprovadas para orientar as próximas decisões:
+
+1. Agenda confiável: impedir sobreposições também em acessos simultâneos, considerar jornada, intervalos e bloqueios, manter histórico de alterações e comunicar conflitos claramente. A garantia depende do backend e do banco, não do frontend mockado.
+2. Financeiro compreensível: vendas, descontos, formas de pagamento, abertura e fechamento de caixa, despesas e retiradas, comissões por profissional e serviço, situações pendente/paga e correções auditáveis. As regras de comissão e de incidência sobre descontos ainda precisam ser definidas e validadas.
+3. Operação simples: reserva acessível pelo navegador, poucos passos, apresentação clara das informações e interface confiável com conteúdo real e sem provas sociais inventadas.
+4. Comunicações e retenção: confirmações, lembretes configuráveis, respostas de clientes e acompanhamento de falhas de envio. Lista de espera e recuperação de vagas seguem como hipóteses a validar; consentimento promocional e preferência de canal devem ser respeitados.
+5. Integrações a explorar: login com Google como opção; Google Agenda inicialmente do sistema para uma agenda selecionada, com atualização de remarcações e cancelamentos; opção .ics para Calendário da Apple, distinguindo assinatura de leitura de sincronização bidirecional; aplicativo posterior focado nos profissionais. Provedores, custos e escopo seguem em aberto.
+6. Sequência proposta: pesquisa de campo e validação; base comercial real com isolamento entre barbearias, autenticação, permissões, assinaturas e agenda; financeiro básico; comunicações; integrações e aplicativo profissional. A estratégia não antecipa nem autoriza alterações no backend antes da retomada solicitada pelo usuário.
+
+A pesquisa de concorrência foi baseada no site, termos e listagens públicas do BarberLoop, sem uso autenticado ou instalação dos aplicativos. Recursos anunciados, hipóteses de produto e problemas comprovados devem continuar identificados separadamente. Planos e preços do protótipo permanecem ilustrativos e precisam de validação comercial.
+
+## Acompanhamento e dados no frontend
+
+O usuário solicitou manter as tarefas do Trello atualizadas a cada trabalho, registrando no cartão o que foi feito e o que ainda falta. F08 e F12 estão em progresso. A fonte global do frontend agora é configurada por `VITE_DATA_MODE` (`mock` por padrão; `api` para dados reais), sem fallback silencioso para dados fictícios. A busca real depende de um novo endpoint de listagem; a agenda utiliza os endpoints existentes e ainda precisa de validação contra a API e SQL Server reais. Contratos e passos estão no README.

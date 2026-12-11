@@ -38,6 +38,11 @@ import "./refined.css";
 import "./polish.css";
 import "./selection.css";
 import "./experience.css";
+import "./button-interactions.css";
+import "./fields.css";
+import Select from "./Select";
+import RealApp from "./RealApp";
+import { dataMode } from "./api";
 
 const ThemeContext = React.createContext(null);
 const KEY = "hora-de-corte-demo-v2";
@@ -104,7 +109,7 @@ const dateShort = (d) =>
   );
 const dateTime = (d, t) => new Date(d + "T" + t + ":00");
 function Logo() {
-  return <a className="logo" href="#/" aria-label="Barberloop — página inicial"><img src="/images/barberloop-logo.png" alt="Barberloop" /></a>;
+  return <a className="logo" href="#/" aria-label="Corteno — página inicial"><span className="corteno-symbol" aria-hidden="true"><img src="/images/corteno-referencia.png" alt="" /></span><span className="corteno-wordmark">Corteno</span></a>;
 }
 function searchParams() {
   return new URLSearchParams(window.location.hash.split("?")[1] || "");
@@ -123,7 +128,7 @@ function SearchForm({ data, initial = {}, onSearch, compact = false }) {
   return <form className={"search-panel" + (compact ? " search-panel-compact" : "")} onSubmit={submit}>
     <div className="search-panel-heading"><div><h2>Encontre seu próximo horário</h2><p>Escolha o serviço e a região para começar.</p></div></div>
     <div className="search-fields">
-      <label><span>Serviço</span><select aria-label="Serviço" value={service} onChange={event => setService(event.target.value)}><option value="">Todos os serviços</option>{data.services.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+      <label><span>Serviço</span><Select aria-label="Serviço" value={service} onChange={event => setService(event.target.value)}><option value="">Todos os serviços</option>{data.services.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</Select></label>
       <label><span>Cidade ou bairro</span><div className="search-input-wrap"><MapPin size={17}/><input aria-label="Cidade ou bairro" value={location} onChange={event => setLocation(event.target.value)} placeholder="Ex.: Vila Madalena" /></div></label>
       <label><span>Data desejada</span><input aria-label="Data desejada" type="date" min={today()} max={offset(today(),29)} value={date} onChange={event => setDate(event.target.value)}/></label>
       <Button variant="primary" type="submit"><Search size={17}/> Buscar barbearias</Button>
@@ -207,7 +212,7 @@ function Modal({ title, close, children }) {
     </dialog>
   );
 }
-function App() {
+function DemoApp() {
   const [theme, setTheme] = useState(() => localStorage.getItem("barberloop-theme") || "light");
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem("barberloop-theme", theme); }, [theme]);
   const [data, save] = useStore();
@@ -322,13 +327,13 @@ function ThemeToggle() {
 }
 function PublicHeader() {
   const [open, setOpen] = useState(false);
-  return <header className="public-nav"><Logo/><div className="nav-actions"><nav id="public-links" className={open ? "nav-open" : ""} aria-label="Navegação principal">
+  return <header className="public-nav" onKeyDown={event => { if (event.key === "Escape" && open) { setOpen(false); event.currentTarget.querySelector(".nav-menu-toggle")?.focus(); } }}><Logo/><div className="nav-actions"><nav id="public-links" className={open ? "nav-open" : ""} aria-label="Navegação principal">
     <a href="#/encontrar">Encontrar barbearia</a><a href="#/para-barbearias">Para barbearias</a><a className="nav-login" href="#/entrar">Entrar</a><a className="button nav-cta" href="#/cadastro">Começar agora <ArrowRight size={16}/></a>
   </nav><ThemeToggle/><button className="nav-menu-toggle" type="button" onClick={() => setOpen(!open)} aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="public-links">{open ? <X size={21}/> : <Menu size={21}/>}</button></div></header>;
 }
 function Access({ register = false }) {
   return <div className="public"><PublicHeader/><main className="content access-layout">
-    <div className="access-intro"><a className="back" href="#/para-barbearias"><ArrowLeft size={16}/> Para barbearias</a><p className="eyebrow">BARBERLOOP PARA BARBEARIAS</p><h1>Mais tempo para<br/><em>o seu negócio.</em></h1><p>Uma experiência pensada para organizar sua agenda e aproximar você dos seus clientes.</p><div className="access-points"><span><Check size={17}/> Agenda em um só lugar</span><span><Check size={17}/> Equipe e serviços organizados</span><span><Check size={17}/> Reservas online para seus clientes</span></div></div>
+    <div className="access-intro"><a className="back" href="#/para-barbearias"><ArrowLeft size={16}/> Para barbearias</a><p className="eyebrow">CORTENO PARA BARBEARIAS</p><h1>Mais tempo para<br/><em>o seu negócio.</em></h1><p>Uma experiência pensada para organizar sua agenda e aproximar você dos seus clientes.</p><div className="access-points"><span><Check size={17}/> Agenda em um só lugar</span><span><Check size={17}/> Equipe e serviços organizados</span><span><Check size={17}/> Reservas online para seus clientes</span></div></div>
     <div className="access-card"><p className="eyebrow">{register ? "COMECE POR AQUI" : "ÁREA DA BARBEARIA"}</p><h2>{register ? "Cadastre sua barbearia" : "Bem-vindo de volta"}</h2><p>{register ? "Preencha seus dados para conhecer a experiência." : "Acesse a demonstração do painel da sua barbearia."}</p><p className="info">Demonstração: nenhum cadastro ou autenticação real é realizado.</p>
       <form className="form" onSubmit={e => {e.preventDefault(); location.hash = "#/painel";}}>
         {register && <><label>Seu nome<input required maxLength="100" autoComplete="name"/></label><label>Nome da barbearia<input required maxLength="100" autoComplete="organization"/></label></>}
@@ -343,7 +348,7 @@ function OwnerLanding() {
     <section className="owner-section"><div className="owner-heading"><p className="eyebrow">MAIS CLAREZA NO SEU DIA</p><h2>O cuidado começa<br/>antes da cadeira.</h2><p>Da primeira reserva à organização da equipe, tudo no lugar para você focar no atendimento.</p></div><div className="owner-features"><article><CalendarDays/><h3>Agenda organizada</h3><p>Visualize os atendimentos e acompanhe a disponibilidade da equipe.</p></article><article><Scissors/><h3>Seu espaço online</h3><p>Apresente serviços, profissionais e horários aos clientes.</p></article><article><Users/><h3>Equipe por perto</h3><p>Organize profissionais, jornadas e informações em um só painel.</p></article></div></section>
     <section className="owner-preview"><div><p className="eyebrow light">UMA ROTINA MAIS SIMPLES</p><h2>Menos tempo organizando.<br/><em>Mais tempo fazendo.</em></h2><p>Conheça a demonstração do painel e veja como a sua barbearia pode acompanhar o dia a dia.</p><a href="#/painel" className="button primary">Explorar o painel <ArrowRight size={16}/></a></div></section>
     <section className="owner-section plans-section" id="planos"><div className="owner-heading"><p className="eyebrow">PLANOS PARA CADA MOMENTO</p><h2>Escolha o ritmo<br/>do seu negócio.</h2><p>Valores e recursos ilustrativos para conhecer a proposta. Nenhuma cobrança será realizada.</p></div><div className="owner-plans"><article><p className="eyebrow">PARA COMEÇAR</p><h3>Solo</h3><p>Para quem atende por conta própria.</p><div className="owner-price">R$ 39 <small>/ mês</small></div><ul><li><Check/> 1 profissional</li><li><Check/> Agenda e serviços</li><li><Check/> Página pública de reservas</li></ul><a className="button outline" href="#/cadastro">Conhecer demonstração <ArrowRight size={15}/></a></article><article className="featured-plan"><p className="eyebrow">PARA CRESCER</p><h3>Equipe</h3><p>Para organizar toda a barbearia.</p><div className="owner-price">R$ 89 <small>/ mês</small></div><ul><li><Check/> Até 5 profissionais</li><li><Check/> Agenda de toda a equipe</li><li><Check/> Gestão de clientes e serviços</li></ul><a className="button primary" href="#/cadastro">Conhecer demonstração <ArrowRight size={15}/></a></article></div></section>
-    <section className="owner-final"><div><h2>Seu próximo passo começa aqui.</h2><p>Conheça o Barberloop e descubra uma nova forma de organizar sua barbearia.</p></div><a className="button primary" href="#/cadastro">Criar conta de demonstração <ArrowRight size={16}/></a></section>
+    <section className="owner-final"><div><h2>Seu próximo passo começa aqui.</h2><p>Conheça a Corteno e descubra uma nova forma de organizar sua barbearia.</p></div><a className="button primary" href="#/cadastro">Criar conta de demonstração <ArrowRight size={16}/></a></section>
   </main><Footer/></div>;
 }
 function ShopImage({ shop }) {
@@ -407,7 +412,7 @@ function Footer() {
   return (
     <footer className="footer">
       <Logo />
-      <span>Demonstração com dados fictícios</span>
+      {dataMode === "mock" && <span>Demonstração com dados fictícios</span>}
       <a href="#/para-barbearias">Para barbearias</a><a href="#/entrar">Entrar</a>
     </footer>
   );
@@ -1086,7 +1091,7 @@ function Dashboard({
                   />
                 </div>
                 <div className="row">
-                  <select
+                  <Select
                     aria-label="Filtrar profissional"
                     value={professional}
                     onChange={(e) => setProfessional(e.target.value)}
@@ -1097,7 +1102,7 @@ function Dashboard({
                         {b.name}
                       </option>
                     ))}
-                  </select>
+                  </Select>
                   <div className="segmented">
                     <button
                       aria-pressed={layout === "timeline"}
@@ -1425,12 +1430,12 @@ function Dashboard({
                 </label>
                 <label>
                   Enviar com antecedência de
-                  <select name="minutes" defaultValue={data.reminder.minutes}>
+                  <Select name="minutes" defaultValue={data.reminder.minutes}>
                     <option value="30">30 minutos</option>
                     <option value="60">1 hora</option>
                     <option value="120">2 horas</option>
                     <option value="1440">24 horas</option>
-                  </select>
+                  </Select>
                 </label>
                 <div className="info">
                   <MessageCircle size={18} />
@@ -2018,14 +2023,14 @@ function BlockForm({ data, day, onSave }) {
     >
       <label>
         Profissional
-        <select name="barber">
+        <Select name="barber">
           <option value="">Toda a equipe</option>
           {data.barbers.map((b) => (
             <option key={b.id} value={b.id}>
               {b.name}
             </option>
           ))}
-        </select>
+        </Select>
       </label>
       <label>
         Data
@@ -2163,5 +2168,11 @@ function EditForm({ kind, item, onSave }) {
       </Button>
     </form>
   );
+}
+function App() {
+  const [theme, setTheme] = useState(() => localStorage.getItem("barberloop-theme") || "light");
+  useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem("barberloop-theme", theme); }, [theme]);
+  if (dataMode === "mock") return <DemoApp/>;
+  return <ThemeContext.Provider value={{theme,setTheme}}><RealApp Header={PublicHeader} Footer={Footer} Logo={Logo} ThemeToggle={ThemeToggle}/></ThemeContext.Provider>;
 }
 createRoot(document.getElementById("root")).render(<App />);

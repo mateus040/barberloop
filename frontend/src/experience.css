@@ -31,3 +31,14 @@
 [data-theme=dark] .break{background:repeating-linear-gradient(135deg,#4e4942,#4e4942 7px,#625a50 7px,#625a50 14px);color:#fff}
 [data-theme=dark] .track{border-color:#524b41;background:repeating-linear-gradient(to right,transparent 0,transparent calc(11.111% - 1px),#494239 calc(11.111% - 1px),#494239 11.111%)}
 [data-theme=dark] .service-tile .button{background:#d4a65e;color:#191510;border-color:#d4a65e}
+/* Corteno: símbolo escolhido e tipografia compartilhada */
+.logo{width:auto;min-width:0;height:48px;gap:7px;overflow:visible;color:#f5efdf;font-family:"DM Sans",sans-serif;letter-spacing:normal}
+.logo .corteno-symbol{display:block;position:relative;overflow:hidden;width:43px;height:48px;flex:none;mix-blend-mode:screen}
+.logo .corteno-symbol img{position:absolute;display:block;width:295px;height:auto;max-width:none;left:-57px;top:-24px;object-fit:initial}
+.logo .corteno-wordmark{font-family:"DM Sans",sans-serif;font-size:29px;font-weight:400;line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.footer .logo,.public-nav .logo{width:auto;flex:none}
+body,button,input,select,textarea{font-family:"DM Sans",sans-serif}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+.button,.side nav button,.segmented button,.slots button{font-weight:500}
+.stats strong,.plan-price,.slots button,.time-axis,.week b{font-variant-numeric:tabular-nums}
+@media(max-width:700px){.logo,.public-nav .logo,.footer .logo{height:42px;width:auto}.logo .corteno-symbol{width:36px;height:41px}.logo .corteno-symbol img{width:250px;left:-48px;top:-20px}.logo .corteno-wordmark{font-size:25px}}
