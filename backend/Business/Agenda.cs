@@ -8,7 +8,6 @@ public sealed class RuleException(string code, string message, int status = 400)
     public int Status { get; } = status;
 }
 public sealed record Slot(Guid BarberId, DateTime StartUtc);
-public sealed record Calendar(IReadOnlyList<Shift> Shifts, IReadOnlyList<Block> Blocks, IReadOnlyList<Appointment> Appointments);
 
 public static class Rules
 {
