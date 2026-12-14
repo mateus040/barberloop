@@ -1,5 +1,7 @@
 using Cadeira.App.Configurations;
 using Cadeira.Business.Interfaces.Services;
+using Cadeira.Business.ViewModels.Schedule;
+using Cadeira.Business.ViewModels.Shops;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.RateLimiting;
@@ -12,9 +14,11 @@ namespace Cadeira.App.Api.Controllers;
 public sealed class PublicShopsController(IPublicShopService shops) : ControllerBase
 {
     [HttpGet]
-    public async Task<IActionResult> Get(string slug, CancellationToken ct) => Ok(await shops.GetAsync(slug, ct));
+    public async Task<ActionResult<PublicShopViewModel>> Get(string slug, CancellationToken ct) =>
+        Ok(await shops.GetAsync(slug, ct));
 
     [HttpGet("availability")]
-    public async Task<IActionResult> Availability(string slug, [BindRequired] Guid serviceId, [BindRequired] DateOnly date,
-        Guid? barberId, CancellationToken ct) => Ok(await shops.CheckAvailabilityAsync(slug, serviceId, date, barberId, ct));
+    public async Task<ActionResult<IReadOnlyList<SlotViewModel>>> Availability(
+        string slug, [BindRequired] Guid serviceId, [BindRequired] DateOnly date, Guid? barberId, CancellationToken ct) =>
+        Ok(await shops.CheckAvailabilityAsync(slug, serviceId, date, barberId, ct));
 }

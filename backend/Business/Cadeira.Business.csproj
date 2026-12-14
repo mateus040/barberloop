@@ -7,5 +7,6 @@
   <ItemGroup>
     <ProjectReference Include="../Domain/Cadeira.Domain.csproj" />
     <ProjectReference Include="../Data/Cadeira.Data.csproj" />
+    <PackageReference Include="FluentValidation" Version="12.2.0" />
   </ItemGroup>
 </Project>

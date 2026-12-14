@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="NotFound" xml:space="preserve">
+    <value>Registro não encontrado.</value>
+  </data>
+  <data name="Forbidden" xml:space="preserve">
+    <value>Seu perfil não permite esta ação.</value>
+  </data>
+  <data name="AgendaChanged" xml:space="preserve">
+    <value>A agenda mudou. Atualize e tente novamente.</value>
+  </data>
+  <data name="DuplicateRecord" xml:space="preserve">
+    <value>Já existe um registro com estes dados.</value>
+  </data>
+  <data name="InvalidTransition" xml:space="preserve">
+    <value>Esta ação não está disponível para o atendimento.</value>
+  </data>
+  <data name="CancellationTooLate" xml:space="preserve">
+    <value>Faltam menos de 2 horas. Fale com a barbearia.</value>
+  </data>
+  <data name="CannotConfirm" xml:space="preserve">
+    <value>Esta reserva não aceita confirmação.</value>
+  </data>
+  <data name="IdempotencyKeyReused" xml:space="preserve">
+    <value>Esta chave já foi usada em outro pedido.</value>
+  </data>
+  <data name="BookingsPaused" xml:space="preserve">
+    <value>A barbearia pausou novas reservas.</value>
+  </data>
+  <data name="RescheduleBookingsPaused" xml:space="preserve">
+    <value>A barbearia pausou novas reservas. Entre em contato com a equipe.</value>
+  </data>
+  <data name="SlotUnavailable" xml:space="preserve">
+    <value>O horário não está disponível. Escolha outro.</value>
+  </data>
+  <data name="CannotReschedule" xml:space="preserve">
+    <value>Este atendimento não pode mais ser remarcado pelo link.</value>
+  </data>
+  <data name="RescheduleSlotUnavailable" xml:space="preserve">
+    <value>O novo horário não está disponível. A reserva anterior foi mantida.</value>
+  </data>
+  <data name="PublishRequiresAvailability" xml:space="preserve">
+    <value>Cadastre um serviço público, um profissional habilitado e pelo menos um horário livre.</value>
+  </data>
+  <data name="BarberLimit" xml:space="preserve">
+    <value>O plano permite até {0} profissionais ativos.</value>
+  </data>
+  <data name="DeactivateBarberWithAppointments" xml:space="preserve">
+    <value>Resolva as reservas futuras antes de desativar o profissional.</value>
+  </data>
+  <data name="ReceptionRequiresTeam" xml:space="preserve">
+    <value>A recepção está disponível no plano Equipe.</value>
+  </data>
+  <data name="RemoveQualificationWithAppointments" xml:space="preserve">
+    <value>Resolva as reservas futuras dos serviços removidos.</value>
+  </data>
+  <data name="ChangeScheduleWithAppointments" xml:space="preserve">
+    <value>Resolva os agendamentos afetados antes de mudar a jornada.</value>
+  </data>
+  <data name="BlockWithAppointments" xml:space="preserve">
+    <value>Resolva os agendamentos afetados antes de bloquear.</value>
+  </data>
+  <data name="SoloRequiresOneBarber" xml:space="preserve">
+    <value>Mantenha apenas um profissional ativo antes de simular o plano Solo.</value>
+  </data>
+  <data name="SoloRequiresNoReception" xml:space="preserve">
+    <value>Remova os acessos de recepção antes de simular o plano Solo.</value>
+  </data>
+</root>

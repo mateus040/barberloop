@@ -1,43 +1,56 @@
+using Cadeira.Business.Exceptions;
 using Cadeira.Business.Interfaces.Services;
+using Cadeira.Business.Resources;
+using Cadeira.Business.Rules;
+using Cadeira.Business.Security;
 using Cadeira.Business.Validations;
-using Cadeira.Business.ViewModels;
+using Cadeira.Business.ViewModels.Subscriptions;
 using Cadeira.Data.Interfaces;
 using Cadeira.Domain;
+using FluentValidation;
 
 namespace Cadeira.Business.Services;
 
-public sealed class SubscriptionService(StaffAccess access, IShopRepository shops, ICatalogRepository catalog) : ISubscriptionService
+public sealed class SubscriptionService(
+    StaffAccess access,
+    IShopRepository shops,
+    ICatalogRepository catalog,
+    IValidator<SimulatePlanViewModel> validator) : ISubscriptionService
 {
-    public async Task<PlanView> GetAsync(StaffIdentity staff, CancellationToken ct)
+    public async Task<PlanViewModel> GetAsync(StaffIdentity staff, CancellationToken ct)
     {
         var member = await access.GetAsync(staff, ct);
-        Guard.Owner(member);
+        StaffAccess.RequireOwner(member);
         var shop = await shops.GetAsync(member.ShopId, ct);
         var sub = await shops.FindSubscriptionAsync(member.ShopId, ct);
-        return new(shop.TrialEndsUtc, sub, Rules.CanBook(shop, sub, DateTime.UtcNow), Rules.BarberLimit(sub));
+
+        return new(shop.TrialEndsUtc, sub is null ? null : SubscriptionViewModel.From(sub),
+            AgendaRules.CanBook(shop, sub, DateTime.UtcNow), AgendaRules.BarberLimit(sub));
     }
 
-    public Task<PlanCancellation> CancelAsync(StaffIdentity staff, CancellationToken ct) =>
+    public Task<PlanCancellationViewModel> CancelAsync(StaffIdentity staff, CancellationToken ct) =>
         access.WriteAsync(staff, async member =>
         {
-            Guard.Owner(member);
-            var sub = await shops.FindSubscriptionAsync(member.ShopId, ct) ?? throw Guard.Missing();
+            StaffAccess.RequireOwner(member);
+            var sub = await shops.FindSubscriptionAsync(member.ShopId, ct) ?? throw RuleException.NotFound();
             sub.StopAtPeriodEnd = true;
-            return new PlanCancellation(DateTime.SpecifyKind(sub.PaidThroughUtc, DateTimeKind.Utc));
+            return new PlanCancellationViewModel(DateTime.SpecifyKind(sub.PaidThroughUtc, DateTimeKind.Utc));
         }, ct);
 
-    public Task<Subscription> SimulateAsync(StaffIdentity staff, PlanInput input, CancellationToken ct) =>
+    public Task<SubscriptionViewModel> SimulateAsync(StaffIdentity staff, SimulatePlanViewModel input, CancellationToken ct) =>
         access.WriteAsync(staff, async member =>
         {
-            Guard.Owner(member);
-            if (!Enum.IsDefined(input.Plan)) throw new RuleException("invalid_plan", "Selecione Solo ou Team.");
+            StaffAccess.RequireOwner(member);
+            validator.ValidateInput(input);
+
             if (input.Plan == Plan.Solo)
             {
                 if (await catalog.CountActiveBarbersAsync(member.ShopId, ct) > 1)
-                    throw Guard.Conflict("Mantenha apenas um profissional ativo antes de simular o plano Solo.");
+                    throw RuleException.Conflict(ApiMessages.SoloRequiresOneBarber);
                 if (await shops.HasReceptionAsync(member.ShopId, ct))
-                    throw Guard.Conflict("Remova os acessos de recepção antes de simular o plano Solo.");
+                    throw RuleException.Conflict(ApiMessages.SoloRequiresNoReception);
             }
+
             var sub = await shops.FindSubscriptionAsync(member.ShopId, ct);
             if (sub is null)
             {
@@ -47,6 +60,6 @@ public sealed class SubscriptionService(StaffAccess access, IShopRepository shop
             sub.Plan = input.Plan;
             sub.PaidThroughUtc = DateTime.UtcNow.AddDays(30);
             sub.StopAtPeriodEnd = false;
-            return sub;
+            return SubscriptionViewModel.From(sub);
         }, ct);
 }

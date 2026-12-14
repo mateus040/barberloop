@@ -1,6 +1,6 @@
 using System.Security.Claims;
-using Cadeira.Business;
-using Cadeira.Business.ViewModels;
+using Cadeira.Business.Exceptions;
+using Cadeira.Business.Security;
 using Microsoft.AspNetCore.Authentication;
 
 namespace Cadeira.App.Security;
@@ -18,7 +18,7 @@ internal static class TeamSession
     {
         if (!Guid.TryParse(user.FindFirstValue(ShopClaim), out var shopId) ||
             !Guid.TryParse(user.FindFirstValue(ClaimTypes.NameIdentifier), out var memberId))
-            throw new RuleException("forbidden", "Seu perfil não permite esta ação.", 403);
+            throw RuleException.Forbidden();
         return new(shopId, memberId);
     }
 }

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="RequiredText" xml:space="preserve">
+    <value>Informe um valor com até {0} caracteres.</value>
+  </data>
+  <data name="InvalidEmail" xml:space="preserve">
+    <value>Informe um e-mail válido.</value>
+  </data>
+  <data name="InvalidPassword" xml:space="preserve">
+    <value>Use uma senha de 10 a 128 caracteres.</value>
+  </data>
+  <data name="InvalidSlug" xml:space="preserve">
+    <value>Use 3 a 80 caracteres com letras minúsculas, números e hífens.</value>
+  </data>
+  <data name="InvalidDate" xml:space="preserve">
+    <value>Selecione uma data dentro do próximo ano.</value>
+  </data>
+  <data name="InvalidService" xml:space="preserve">
+    <value>Confira duração, intervalo e preço.</value>
+  </data>
+  <data name="InvalidRole" xml:space="preserve">
+    <value>Selecione Barber ou Reception.</value>
+  </data>
+  <data name="ReceptionWithBarber" xml:space="preserve">
+    <value>A recepção não tem agenda própria.</value>
+  </data>
+  <data name="InvalidScheduleCount" xml:space="preserve">
+    <value>Informe até 35 períodos semanais.</value>
+  </data>
+  <data name="InvalidSchedulePeriods" xml:space="preserve">
+    <value>Use períodos no mesmo dia, sem sobreposição e com fim após o início.</value>
+  </data>
+  <data name="InvalidBlock" xml:space="preserve">
+    <value>Informe um período de até 90 dias.</value>
+  </data>
+  <data name="InvalidPlan" xml:space="preserve">
+    <value>Selecione Solo ou Team.</value>
+  </data>
+  <data name="InvalidRange" xml:space="preserve">
+    <value>Selecione um intervalo de até 93 dias.</value>
+  </data>
+</root>

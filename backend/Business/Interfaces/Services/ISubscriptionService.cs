@@ -1,11 +1,11 @@
-using Cadeira.Business.ViewModels;
-using Cadeira.Domain;
+using Cadeira.Business.Security;
+using Cadeira.Business.ViewModels.Subscriptions;
 
 namespace Cadeira.Business.Interfaces.Services;
 
 public interface ISubscriptionService
 {
-    Task<PlanView> GetAsync(StaffIdentity staff, CancellationToken ct);
-    Task<PlanCancellation> CancelAsync(StaffIdentity staff, CancellationToken ct);
-    Task<Subscription> SimulateAsync(StaffIdentity staff, PlanInput input, CancellationToken ct);
+    Task<PlanViewModel> GetAsync(StaffIdentity staff, CancellationToken ct);
+    Task<PlanCancellationViewModel> CancelAsync(StaffIdentity staff, CancellationToken ct);
+    Task<SubscriptionViewModel> SimulateAsync(StaffIdentity staff, SimulatePlanViewModel input, CancellationToken ct);
 }

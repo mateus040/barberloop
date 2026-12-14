@@ -1,9 +1,12 @@
-using Cadeira.Business.ViewModels;
+using Cadeira.Business.Security;
+using Cadeira.Business.ViewModels.Auth;
 
 namespace Cadeira.Business.Interfaces.Services;
 
 public interface IAuthService
 {
-    Task<(RegisteredShop Shop, StaffIdentity Staff)> RegisterAsync(Register input, CancellationToken ct);
-    Task<StaffIdentity?> LoginAsync(Login input, CancellationToken ct);
+    Task<(RegisteredShopViewModel Shop, StaffIdentity Staff)> RegisterAsync(
+        RegisterViewModel input, CancellationToken ct);
+
+    Task<StaffIdentity?> LoginAsync(LoginViewModel input, CancellationToken ct);
 }

@@ -8,6 +8,8 @@ Use o Zendar como referência para evoluir a arquitetura da API. O fluxo preferi
 
 Mantenha HTTP nos controllers, regras e coordenação dos casos de uso em `Business` e consultas, transações e migrações em `Data`. Preserve os contratos usados pelo frontend e a coordenação transacional da agenda ao evoluir essas camadas.
 
+Agrupe ViewModels por funcionalidade em `Business/ViewModels` e coloque os respectivos validadores FluentValidation em `Business/Validations/ViewModels`. Registre os validadores no DI e chame-os nos services na etapa apropriada do caso de uso. Mantenha conflitos que dependem de dados, permissões ou estado nos services e nas regras de negócio. Use os recursos `.resx` em `Business/Resources` para mensagens e siga as convenções de formatação do `backend/.editorconfig`.
+
 ## Continuidade
 
 O [quadro Corteno — Desenvolvimento](https://trello.com/b/edvDdMVo/corteno-desenvolvimento) acompanha o trabalho. Ao concluir um card, registre a entrega e as verificações na descrição, seguindo o formato dos cards concluídos, e mova-o para **Concluído**.

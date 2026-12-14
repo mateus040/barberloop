@@ -82,10 +82,21 @@ A referência consultada fica em `C:\PROJETOS\Zendar` nesta máquina. O fluxo de
 |---|---|
 | `src/Zendar.APP/Api/Controllers/CidadeController.cs` recebe a requisição e usa services injetados | Os controllers em `backend/App/Api/Controllers` traduzem rotas, cookies, claims e cabeçalhos e chamam os casos de uso |
 | `ICidadeService` em `Zendar.Business/Interfaces/Services` e `CidadeService` em `Zendar.Business/Services/V1` | Interfaces em `backend/Business/Interfaces/Services` e implementações em `backend/Business/Services`, com regras e validações compartilhadas pela API pública e pelo painel |
+| `CadastrarCidadeViewModel` e `CadastrarCidadeViewModelValidation` em pastas da funcionalidade | ViewModels de entrada e saída em `backend/Business/ViewModels` e validadores FluentValidation em `backend/Business/Validations/ViewModels`, organizados pela mesma funcionalidade |
+| `ResourceValidacao.resx` e `ResourceMensagem.resx` | `ValidationMessages.resx` e `ApiMessages.resx` em `backend/Business/Resources`, com acesso tipado às mensagens em português |
 | `ICidadeRepository` em `Zendar.Data/Interfaces/Aplicacao` e `CidadeRepository` em `Zendar.Data/Repository/Aplicacao` | Interfaces em `backend/Data/Interfaces` e implementações EF Core em `backend/Data/Repository`. Os services usam as interfaces e recebem consultas materializadas |
 | `src/Zendar.APP/Configurations/DependencyInjectionConfig.cs` registra services e repositories com escopo de requisição | `backend/App/Configurations/DependencyInjectionConfig.cs` registra as implementações e o `ShopDb` compartilhado por requisição |
 
 O Corteno concentra as escritas de agenda na unidade de trabalho de `Data`, que mantém o bloqueio por barbearia durante a revalidação e a gravação. O B01 foi validado no LocalDB com dados criados pela API anterior, repetição idempotente e reservas concorrentes.
+
+### Manutenção de um caso de uso
+
+1. Encontre o controller e o contrato do service da funcionalidade. Por exemplo, a alteração do expediente começa em `ScheduleController` e passa por `IScheduleService`.
+2. Ajuste a entrada ou a resposta no ViewModel correspondente. No expediente, a entrada é `ViewModels/Schedule/SetScheduleViewModel.cs`. Os ViewModels de resposta expõem explicitamente os campos enviados ao frontend.
+3. Ajuste as regras de entrada no validator da mesma pasta funcional e registre novos validadores em `DependencyInjectionConfig.cs`. O service converte a primeira falha do validator no Problem Details já usado pela API. No expediente, o validator verifica os períodos e o service consulta reservas existentes na unidade de trabalho antes de alterar a jornada.
+4. Mantenha as mensagens de validação em `ValidationMessages.resx` e as mensagens de conflito e de operação em `ApiMessages.resx`, com o membro correspondente na classe de recursos. Preserve o código de erro quando mudar apenas a redação.
+
+Os modelos e enums do domínio têm arquivos próprios. O `backend/.editorconfig` define indentação, quebras de linha e estilo de namespaces para o backend.
 
 ## Primeiro cadastro pela API
 

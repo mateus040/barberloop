@@ -1,4 +1,5 @@
-using Cadeira.Business;
+using Cadeira.Business.Exceptions;
+using Cadeira.Business.Resources;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
@@ -25,11 +26,11 @@ internal sealed class ApiResponseMiddleware(RequestDelegate next)
         }
         catch (SqlException error) when (error.Number is 51001 or 1205)
         {
-            await Results.Problem(statusCode: 409, title: "A agenda mudou. Atualize e tente novamente.").ExecuteAsync(context);
+            await Results.Problem(statusCode: 409, title: ApiMessages.AgendaChanged).ExecuteAsync(context);
         }
         catch (DbUpdateException error) when (error.InnerException is SqlException { Number: 2601 or 2627 })
         {
-            await Results.Problem(statusCode: 409, title: "Já existe um registro com estes dados.").ExecuteAsync(context);
+            await Results.Problem(statusCode: 409, title: ApiMessages.DuplicateRecord).ExecuteAsync(context);
         }
     }
 }

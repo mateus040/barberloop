@@ -1,7 +1,7 @@
 using Cadeira.App.Configurations;
 using Cadeira.App.Security;
 using Cadeira.Business.Interfaces.Services;
-using Cadeira.Business.ViewModels;
+using Cadeira.Business.ViewModels.Auth;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -15,7 +15,7 @@ namespace Cadeira.App.Api.Controllers;
 public sealed class AuthController(IAuthService auth) : ControllerBase
 {
     [HttpPost("register")]
-    public async Task<IActionResult> Register(Register input, CancellationToken ct)
+    public async Task<ActionResult<RegisteredShopViewModel>> Register(RegisterViewModel input, CancellationToken ct)
     {
         var (shop, staff) = await auth.RegisterAsync(input, ct);
         await HttpContext.SignInTeamAsync(staff);
@@ -23,7 +23,7 @@ public sealed class AuthController(IAuthService auth) : ControllerBase
     }
 
     [HttpPost("login")]
-    public async Task<IActionResult> Login(Login input, CancellationToken ct)
+    public async Task<IActionResult> Login(LoginViewModel input, CancellationToken ct)
     {
         var staff = await auth.LoginAsync(input, ct);
         if (staff is null) return Unauthorized();

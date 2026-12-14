@@ -1,33 +1,45 @@
 using Cadeira.Business.Interfaces.Services;
+using Cadeira.Business.Security;
 using Cadeira.Business.Validations;
-using Cadeira.Business.ViewModels;
+using Cadeira.Business.ViewModels.Auth;
 using Cadeira.Data.Interfaces;
 using Cadeira.Domain;
+using FluentValidation;
 
 namespace Cadeira.Business.Services;
 
-public sealed class AuthService(IShopRepository shops, IShopUnitOfWork unitOfWork, IMemberPassword passwords) : IAuthService
+public sealed class AuthService(
+    IShopRepository shops,
+    IShopUnitOfWork unitOfWork,
+    IMemberPassword passwords,
+    IValidator<RegisterViewModel> registerValidator,
+    IValidator<LoginViewModel> loginValidator) : IAuthService
 {
-    public async Task<(RegisteredShop Shop, StaffIdentity Staff)> RegisterAsync(Register input, CancellationToken ct)
+    public async Task<(RegisteredShopViewModel Shop, StaffIdentity Staff)> RegisterAsync(
+        RegisterViewModel input, CancellationToken ct)
     {
-        Guard.Slug(input.Slug);
-        var email = Guard.Credentials(input.Email, input.Password);
+        registerValidator.ValidateInput(input);
+
         var shop = new Shop
         {
-            Name = Guard.Required(input.Name, 100), Slug = input.Slug,
-            Address = Guard.Required(input.Address, 250), TrialEndsUtc = DateTime.UtcNow.AddDays(14)
+            Name = input.Name.Trim(),
+            Slug = input.Slug,
+            Address = input.Address.Trim(),
+            TrialEndsUtc = DateTime.UtcNow.AddDays(14)
         };
-        var member = new Member { ShopId = shop.Id, Email = email, PasswordHash = "" };
+        var member = new Member { ShopId = shop.Id, Email = input.Email.Trim().ToLowerInvariant(), PasswordHash = "" };
         member.PasswordHash = passwords.Hash(member, input.Password);
+
         shops.Add(shop, member);
         await unitOfWork.SaveChangesAsync(ct);
         return (new(shop.Id, shop.Slug, shop.TrialEndsUtc), new(shop.Id, member.Id));
     }
 
-    public async Task<StaffIdentity?> LoginAsync(Login input, CancellationToken ct)
+    public async Task<StaffIdentity?> LoginAsync(LoginViewModel input, CancellationToken ct)
     {
-        Guard.Slug(input.Slug);
-        var email = Guard.Credentials(input.Email, input.Password);
+        loginValidator.ValidateInput(input);
+
+        var email = input.Email.Trim().ToLowerInvariant();
         var shop = await shops.FindBySlugAsync(input.Slug, false, ct);
         var member = shop is null ? null : await shops.FindMemberByEmailAsync(shop.Id, email, ct);
         return member is not null && passwords.Verify(member, input.Password) ? new(member.ShopId, member.Id) : null;
